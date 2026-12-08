@@ -30,6 +30,7 @@
       --radius-md: 10px;
       --radius-sm: 6px;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-editorial: 'Cormorant Garamond', Georgia, serif;
       --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -99,6 +100,25 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--hairline-dark);
+      transition: background-color 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(9, 9, 9, 0.97);
+      border-bottom-color: rgba(191, 178, 162, 0.34);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--taupe-dark), var(--offwhite));
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      opacity: 0.9;
     }
 
     .topbar-inner {
@@ -211,6 +231,18 @@
 
     .mobile-drawer.open {
       display: block;
+      animation: drawerReveal 280ms var(--ease-editorial) both;
+    }
+
+    @keyframes drawerReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     .mobile-drawer a {
@@ -412,6 +444,8 @@
     .btn-light-primary,
     .btn-dark-outline,
     .btn-light-outline {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -424,7 +458,27 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial), transform 220ms var(--ease-editorial), border-color 200ms var(--ease-editorial);
+    }
+
+    .btn-dark-primary::after,
+    .btn-light-primary::after,
+    .btn-dark-outline::after,
+    .btn-light-outline::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 560ms var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .btn-dark-primary:hover::after,
+    .btn-light-primary:hover::after,
+    .btn-dark-outline:hover::after,
+    .btn-light-outline:hover::after {
+      transform: translateX(120%);
     }
 
     .btn-dark-primary {
@@ -466,11 +520,34 @@
     .hero-editorial {
       position: relative;
       padding: 112px 0 76px;
-      background:
-        radial-gradient(ellipse 46% 62% at 64% 38%, rgba(191, 178, 162, 0.24) 0%, transparent 72%),
-        var(--black);
+      background: var(--black);
       border-top: 0;
       overflow: hidden;
+    }
+
+    .hero-editorial::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background: radial-gradient(ellipse 44% 58% at 64% 40%, rgba(191, 178, 162, 0.24) 0%, transparent 72%);
+      pointer-events: none;
+      animation: heroGlowDrift 14s ease-in-out infinite alternate;
+    }
+
+    .hero-editorial > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes heroGlowDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(-1.5%, 1.5%, 0) scale(1.06);
+        opacity: 1;
+      }
     }
 
     .hero-split {
@@ -554,6 +631,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center 12%;
+      transition: transform 620ms var(--ease-editorial);
+    }
+
+    .hero-portrait-frame:hover img {
+      transform: scale(1.03);
     }
 
     .hero-portrait-scrim {
@@ -637,6 +719,12 @@
       color: var(--ink-dark-muted);
       display: inline-flex;
       align-items: center;
+      transition: transform 220ms var(--ease-editorial), color 220ms var(--ease-editorial);
+    }
+
+    .contents-list a:hover .contents-arrow {
+      transform: translateX(4px);
+      color: var(--taupe-dark);
     }
 
     .clinical-showcase-card {
@@ -644,6 +732,12 @@
       border: 1px solid var(--hairline-dark);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      transition: border-color 260ms var(--ease-editorial), transform 260ms var(--ease-editorial);
+    }
+
+    .clinical-showcase-card:hover {
+      border-color: var(--taupe-dark);
+      transform: translateY(-3px);
     }
 
     .clinical-showcase-media {
@@ -658,6 +752,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center 15%;
+      transition: transform 620ms var(--ease-editorial);
+    }
+
+    .clinical-showcase-card:hover .clinical-showcase-media img {
+      transform: scale(1.035);
     }
 
     .clinical-showcase-cap {
@@ -761,10 +860,16 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 13px 0;
+      padding: 13px 4px;
       border-bottom: 1px solid var(--hairline-dark);
       color: var(--ink-dark);
       font-size: 0.95rem;
+      transition: padding-left 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial);
+    }
+
+    .skill-ledger-list li:hover {
+      padding-left: 10px;
+      border-bottom-color: var(--taupe-dark);
     }
 
     .skill-icon {
@@ -862,6 +967,12 @@
       grid-template-columns: 92px 1fr;
       gap: 22px;
       align-items: center;
+      transition: transform 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
+    }
+
+    .edu-card-light:hover {
+      transform: translateY(-3px);
+      border-color: var(--taupe-light);
     }
 
     .edu-logo-light {
@@ -880,6 +991,11 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transition: transform 360ms var(--ease-editorial);
+    }
+
+    .edu-card-light:hover .edu-logo-light img {
+      transform: scale(1.06);
     }
 
     .edu-date {
@@ -912,6 +1028,12 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 260ms var(--ease-editorial), border-color 260ms var(--ease-editorial);
+    }
+
+    .cohort-card-light:hover {
+      transform: translateY(-3px);
+      border-color: var(--taupe-light);
     }
 
     .cohort-img-wrap {
@@ -926,6 +1048,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
+      transition: transform 620ms var(--ease-editorial);
+    }
+
+    .cohort-card-light:hover .cohort-img-wrap img {
+      transform: scale(1.035);
     }
 
     .cohort-cap-light {
@@ -983,6 +1110,11 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transition: transform 340ms var(--ease-editorial);
+    }
+
+    .exp-card-dark:hover .exp-logo-box img {
+      transform: scale(1.06);
     }
 
     .exp-period {
@@ -1032,7 +1164,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      transition: transform 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
     }
 
     .poster-card-light:hover {
@@ -1046,6 +1178,7 @@
       padding: 10px;
       display: grid;
       place-items: center;
+      overflow: hidden;
     }
 
     .poster-mat img {
@@ -1053,6 +1186,11 @@
       height: 100%;
       object-fit: contain;
       border-radius: 3px;
+      transition: transform 420ms var(--ease-editorial);
+    }
+
+    .poster-card-light:hover .poster-mat img {
+      transform: scale(1.04);
     }
 
     .poster-content-light {
@@ -1105,7 +1243,7 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      transition: transform 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
     }
 
     .cert-card-dark:hover {
@@ -1120,12 +1258,18 @@
       padding: 8px;
       display: grid;
       place-items: center;
+      overflow: hidden;
     }
 
     .cert-mat img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transition: transform 420ms var(--ease-editorial);
+    }
+
+    .cert-card-dark:hover .cert-mat img {
+      transform: scale(1.04);
     }
 
     .cert-caption-dark {
@@ -1576,6 +1720,7 @@
 
     .lightbox.show {
       display: flex;
+      animation: lightboxFadeIn 220ms var(--ease-editorial) both;
     }
 
     .lightbox-panel {
@@ -1588,6 +1733,26 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .lightbox.show .lightbox-panel {
+      animation: lightboxPanelIn 320ms var(--ease-editorial) both;
+    }
+
+    @keyframes lightboxFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes lightboxPanelIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .lightbox-top {
@@ -1637,6 +1802,12 @@
       max-width: 100%;
       max-height: 65vh;
       object-fit: contain;
+      transition: opacity 180ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+    }
+
+    .lightbox-stage img.is-switching {
+      opacity: 0.35;
+      transform: scale(0.985);
     }
 
     .lightbox-nav {
@@ -1720,10 +1891,299 @@
       }
     }
 
+    /* EDITORIAL SCROLL REVEAL SYSTEM */
+    html.motion-ready [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 30px, 0);
+      filter: blur(2px);
+      transition:
+        opacity 680ms var(--ease-editorial) var(--reveal-delay, 0ms),
+        transform 760ms var(--ease-editorial) var(--reveal-delay, 0ms),
+        clip-path 820ms var(--ease-editorial) var(--reveal-delay, 0ms),
+        filter 640ms var(--ease-editorial) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    html.motion-ready [data-reveal="heading"] {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translate3d(0, 34px, 0);
+      filter: none;
+    }
+
+    html.motion-ready [data-reveal="aperture"] {
+      opacity: 0.2;
+      clip-path: inset(12% 7% 12% 7% round 16px);
+      transform: scale(1.06);
+      filter: none;
+    }
+
+    html.motion-ready [data-reveal="card3d"] {
+      opacity: 0;
+      transform: perspective(920px) rotateX(10deg) translate3d(0, 44px, 0) scale(0.94);
+      filter: blur(3px);
+    }
+
+    html.motion-ready [data-reveal="scale"] {
+      transform: translate3d(0, 26px, 0) scale(0.95);
+    }
+
+    html.motion-ready [data-reveal="left"] {
+      transform: translate3d(-36px, 0, 0);
+    }
+
+    html.motion-ready [data-reveal="right"] {
+      transform: translate3d(36px, 0, 0);
+    }
+
+    html.motion-ready [data-reveal].is-revealed {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: perspective(920px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    html.motion-ready [data-reveal="aperture"].is-revealed {
+      clip-path: inset(0 0 0 0 round 16px);
+    }
+
+    /* BAND-TO-BAND TRANSITIONS & CHAPTER CURTAIN */
+    @keyframes bandGlideDown {
+      from {
+        opacity: 0.35;
+        transform: translate3d(0, 46px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes bandGlideUp {
+      from {
+        opacity: 0.35;
+        transform: translate3d(0, -40px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    main > section.is-entering-down > .container {
+      animation: bandGlideDown 760ms var(--ease-editorial) both;
+    }
+
+    main > section.is-entering-up > .container {
+      animation: bandGlideUp 760ms var(--ease-editorial) both;
+    }
+
+    .page-curtain {
+      position: fixed;
+      inset: 68px 0 0 0;
+      z-index: 950;
+      background: var(--black);
+      border-top: 1px solid var(--taupe-dark);
+      border-bottom: 1px solid var(--taupe-dark);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transform: translate3d(0, 102%, 0);
+      opacity: 0;
+      transition: transform 320ms var(--ease-editorial), opacity 220ms var(--ease-editorial);
+    }
+
+    .page-curtain.dir-up {
+      transform: translate3d(0, -102%, 0);
+    }
+
+    .page-curtain.is-covering {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .page-curtain.is-leaving-down {
+      opacity: 1;
+      transform: translate3d(0, -102%, 0);
+    }
+
+    .page-curtain.is-leaving-up {
+      opacity: 1;
+      transform: translate3d(0, 102%, 0);
+    }
+
+    .page-curtain-inner {
+      text-align: center;
+      padding: 24px;
+      transform: translateY(10px) scale(0.96);
+      opacity: 0;
+      transition: transform 240ms var(--ease-editorial) 60ms, opacity 220ms var(--ease-editorial) 60ms;
+    }
+
+    .page-curtain.is-covering .page-curtain-inner {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .page-curtain-num {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+      color: var(--taupe-dark);
+      margin-bottom: 4px;
+    }
+
+    .page-curtain-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    /* INTERACTIVE CARD SPOTLIGHT & 3D TILT */
+    @media (hover: hover) {
+      .exp-card-dark,
+      .poster-card-light,
+      .cert-card-dark,
+      .edu-card-light,
+      .str-editorial-card {
+        position: relative;
+      }
+
+      .exp-card-dark::before,
+      .poster-card-light::before,
+      .cert-card-dark::before,
+      .edu-card-light::before,
+      .str-editorial-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(191, 178, 162, 0.14), transparent 65%);
+        opacity: 0;
+        transition: opacity 280ms var(--ease-editorial);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .poster-card-light::before,
+      .edu-card-light::before {
+        background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(115, 103, 90, 0.12), transparent 65%);
+      }
+
+      .exp-card-dark:hover::before,
+      .poster-card-light:hover::before,
+      .cert-card-dark:hover::before,
+      .edu-card-light:hover::before,
+      .str-editorial-card:hover::before {
+        opacity: 1;
+      }
+
+      .hero-portrait-frame,
+      .clinical-showcase-card {
+        transform-style: preserve-3d;
+        transition: transform 320ms var(--ease-editorial), border-color 260ms var(--ease-editorial);
+      }
+    }
+
+    .hero-portrait-frame,
+    .clinical-showcase-card,
+    .cohort-card-light {
+      translate: 0 var(--parallax-y, 0px);
+    }
+
+    .next-page-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 22px;
+      z-index: 890;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(20, 20, 20, 0.92);
+      border: 1px solid var(--taupe-dark);
+      color: var(--ink-dark);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      transition: transform 240ms var(--ease-editorial), background-color 240ms var(--ease-editorial), color 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
+    }
+
+    .next-page-btn.is-on-light {
+      background: rgba(17, 17, 17, 0.92);
+      border-color: var(--ink-light);
+      color: var(--offwhite);
+    }
+
+    .next-page-btn:hover {
+      transform: translateY(-2px);
+      background: var(--offwhite);
+      color: var(--black);
+      border-color: var(--offwhite);
+    }
+
+    .next-page-btn.is-on-light:hover {
+      background: var(--taupe-light);
+      color: var(--offwhite);
+      border-color: var(--taupe-light);
+    }
+
+    .next-page-arrow {
+      display: inline-flex;
+      align-items: center;
+      color: var(--taupe-dark);
+      transition: transform 240ms var(--ease-editorial), color 240ms var(--ease-editorial);
+    }
+
+    .next-page-btn:hover .next-page-arrow {
+      transform: translateY(2px);
+      color: currentColor;
+    }
+
+    .next-page-btn.is-at-end:hover .next-page-arrow {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .next-page-btn {
+        right: 16px;
+        bottom: 16px;
+        padding: 9px 13px;
+        font-size: 0.74rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      html.motion-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        filter: none !important;
+      }
+      .scroll-progress,
+      .page-curtain {
+        display: none !important;
+      }
+      .hero-portrait-frame,
+      .clinical-showcase-card,
+      .cohort-card-light {
+        translate: none !important;
       }
     }
 
@@ -1732,10 +2192,16 @@
         background: #ffffff !important;
         color: #111111 !important;
       }
+      html.motion-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
       body > main > *:not(#cv),
       header,
       footer,
-      .lightbox {
+      .lightbox,
+      .next-page-btn,
+      .page-curtain {
         display: none !important;
       }
       #cv {
@@ -1796,6 +2262,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#contents"><span data-i18n="drawer_contents">Daftar Isi</span></a>
@@ -3072,6 +3539,22 @@
     </div>
   </footer>
 
+  <!-- CHAPTER CURTAIN TRANSITION OVERLAY -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="page-curtain-inner">
+      <div class="page-curtain-num tabular-nums" id="curtainNum">01</div>
+      <div class="page-curtain-title" id="curtainTitle">PORTFOLIO</div>
+    </div>
+  </div>
+
+  <!-- NEXT-PAGE STEPPER -->
+  <button type="button" class="next-page-btn tabular-nums" id="nextPageBtn" aria-label="Ke bagian berikutnya">
+    <span id="nextPageLabel">02 · Daftar Isi</span>
+    <span class="next-page-arrow" id="nextPageArrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </span>
+  </button>
+
   <!-- UNIFIED LIGHTBOX MODAL -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-panel">
@@ -3290,7 +3773,18 @@
           footer_copy: 'Dhafin Dilry — Portofolio Radiografer',
           footer_top: 'Kembali ke atas',
           lb_prev: 'Sebelumnya',
-          lb_next: 'Berikutnya'
+          lb_next: 'Berikutnya',
+          step_home: '01 · Beranda',
+          step_contents: '02 · Daftar Isi',
+          step_about: '03 · Tentang Saya',
+          step_skills: '04 · Keahlian',
+          step_education: '05 · Pendidikan',
+          step_experience: '06 · Pengalaman',
+          step_projects: '07 · Poster',
+          step_certificate: '08 · Sertifikat & STR',
+          step_cv: '09 · Curriculum Vitae',
+          step_contact: '10 · Hubungi Saya',
+          step_back_top: 'Kembali ke Atas'
         },
         en: {
           doc_title: 'Dhafin Dilry — Radiographer Portfolio',
@@ -3480,7 +3974,18 @@
           footer_copy: 'Dhafin Dilry — Radiographer Portfolio',
           footer_top: 'Back to top',
           lb_prev: 'Previous',
-          lb_next: 'Next'
+          lb_next: 'Next',
+          step_home: '01 · Home',
+          step_contents: '02 · Contents',
+          step_about: '03 · About Me',
+          step_skills: '04 · Skills & Tools',
+          step_education: '05 · Academics',
+          step_experience: '06 · Experience',
+          step_projects: '07 · Posters',
+          step_certificate: '08 · Certificates',
+          step_cv: '09 · Curriculum Vitae',
+          step_contact: '10 · Contact Me',
+          step_back_top: 'Back to Top'
         }
       };
 
@@ -3578,6 +4083,9 @@
         if (lightbox && lightbox.classList.contains('show')) {
           renderLightbox();
         }
+        if (typeof updateNextPageButton === 'function') {
+          updateNextPageButton();
+        }
       }
 
       if (langToggleBtn) {
@@ -3608,13 +4116,226 @@
         });
       }
 
+      const topbar = document.querySelector('.topbar');
+      const scrollProgress = document.getElementById('scrollProgress');
       const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
       const trackedSections = ['about', 'experience', 'projects', 'certificate', 'cv', 'contact']
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
-      function updateActiveNav() {
-        const scrollPos = window.scrollY + 140;
+      const allSections = [
+        'home', 'contents', 'about', 'skills', 'education',
+        'experience', 'projects', 'certificate', 'cv', 'contact'
+      ].map((id) => document.getElementById(id)).filter(Boolean);
+
+      const pageCurtain = document.getElementById('pageCurtain');
+      const curtainNum = document.getElementById('curtainNum');
+      const curtainTitle = document.getElementById('curtainTitle');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+      const nextPageLabel = document.getElementById('nextPageLabel');
+      const nextPageArrow = document.getElementById('nextPageArrow');
+      const parallaxTargets = Array.from(
+        document.querySelectorAll('.hero-portrait-frame, .clinical-showcase-card, .cohort-card-light')
+      );
+
+      let activeSectionIdx = 0;
+      let lastScrollY = window.scrollY;
+      let isCurtainBusy = false;
+
+      const revealGroups = [
+        // Band 01: Hero
+        { selector: '#home .hero-script', type: 'heading', base: 40, step: 0 },
+        { selector: '#home .hero-title', type: 'heading', base: 110, step: 0 },
+        { selector: '#home .hero-summary', type: 'up', base: 190, step: 0 },
+        { selector: '#home .hero-cta-row', type: 'up', base: 260, step: 0 },
+        { selector: '#home .hero-footnote', type: 'up', base: 330, step: 0 },
+        { selector: '#home .hero-portrait-frame', type: 'aperture', base: 140, step: 0 },
+
+        // Band 02: Contents
+        { selector: '#contents .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#contents .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#contents .contents-list li', type: 'left', base: 80, step: 55 },
+        { selector: '#contents .clinical-showcase-card', type: 'aperture', base: 140, step: 0 },
+
+        // Band 03: About
+        { selector: '#about .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#about .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#about .about-editorial-prose p', type: 'up', base: 120, step: 90 },
+        { selector: '#about .ledger-light', type: 'card3d', base: 140, step: 0 },
+
+        // Band 04: Skills & Tools
+        { selector: '#skills .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#skills .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#skills .section-lead-dark', type: 'up', base: 120, step: 0 },
+        { selector: '#skills .skill-ledger-list li', type: 'left', base: 60, step: 50 },
+        { selector: '#skills .tools-sublabel', type: 'up', base: 90, step: 80 },
+        { selector: '#skills .medallion-item', type: 'card3d', base: 90, step: 50 },
+
+        // Band 05: Education
+        { selector: '#education .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#education .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#education .section-lead-light', type: 'up', base: 120, step: 0 },
+        { selector: '#education .edu-card-light', type: 'card3d', base: 90, step: 110 },
+        { selector: '#education .cohort-card-light', type: 'aperture', base: 150, step: 0 },
+
+        // Band 06: Experience
+        { selector: '#experience .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#experience .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#experience .section-lead-dark', type: 'up', base: 120, step: 0 },
+        { selector: '#experience .exp-card-dark', type: 'card3d', base: 60, step: 85 },
+
+        // Band 07: Posters
+        { selector: '#projects .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#projects .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#projects .section-lead-light', type: 'up', base: 120, step: 0 },
+        { selector: '#projects .poster-card-light', type: 'card3d', base: 60, step: 75 },
+
+        // Band 08: Certificates & STR
+        { selector: '#certificate .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#certificate .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#certificate .section-lead-dark', type: 'up', base: 120, step: 0 },
+        { selector: '#certificate .cert-card-dark', type: 'card3d', base: 60, step: 75 },
+        { selector: '#certificate .str-editorial-card', type: 'card3d', base: 120, step: 0 },
+
+        // Band 09: CV
+        { selector: '#cv .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#cv .two-tone-heading', type: 'heading', base: 60, step: 0 },
+        { selector: '#cv .section-lead-light', type: 'up', base: 120, step: 0 },
+        { selector: '#cv .cv-paper', type: 'card3d', base: 90, step: 0 },
+        { selector: '#cv .cv-sec', type: 'up', base: 70, step: 65 },
+
+        // Band 10: Contact & Footer
+        { selector: '#contact .editorial-meta-bar', type: 'up', base: 0, step: 0 },
+        { selector: '#contact .contact-portrait-col', type: 'aperture', base: 70, step: 0 },
+        { selector: '#contact .contact-list-col .two-tone-heading', type: 'heading', base: 70, step: 0 },
+        { selector: '#contact .contact-row-link', type: 'left', base: 100, step: 60 },
+        { selector: '#contact .contact-form-panel', type: 'card3d', base: 130, step: 0 },
+        { selector: 'footer .footer-inner', type: 'up', base: 40, step: 0 }
+      ];
+
+      function triggerBandTransition(section, direction) {
+        if (!section) return;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+        section.classList.remove('is-entering-down', 'is-entering-up');
+        void section.offsetWidth;
+        section.classList.add(direction === 'up' ? 'is-entering-up' : 'is-entering-down');
+      }
+
+      function replaySectionReveal(section) {
+        if (!section) return;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+        const matched = [];
+        revealGroups.forEach((group) => {
+          if (!group.selector.startsWith('#' + section.id + ' ')) return;
+          document.querySelectorAll(group.selector).forEach((el, idx) => {
+            el.setAttribute('data-reveal', group.type);
+            const delay = Math.min(group.base + idx * group.step, 460);
+            el.style.setProperty('--reveal-delay', delay + 'ms');
+            el.classList.remove('is-revealed');
+            matched.push({ el, delay });
+          });
+        });
+        if (!matched.length) return;
+        void section.offsetWidth;
+        requestAnimationFrame(() => {
+          matched.forEach(({ el, delay }) => {
+            el.classList.add('is-revealed');
+            setTimeout(() => {
+              el.removeAttribute('data-reveal');
+              el.classList.remove('is-revealed');
+              el.style.removeProperty('--reveal-delay');
+            }, delay + 860);
+          });
+        });
+      }
+
+      function updateNextPageButton() {
+        if (!nextPageBtn || !nextPageLabel || !nextPageArrow) return;
+        const dict = translations[currentLang] || translations.id;
+        const currentSec = allSections[activeSectionIdx];
+        const isLast = activeSectionIdx >= allSections.length - 1;
+        const nextSec = isLast ? allSections[0] : allSections[activeSectionIdx + 1];
+
+        nextPageLabel.textContent = isLast
+          ? dict.step_back_top
+          : (dict['step_' + nextSec.id] || nextSec.id);
+        nextPageBtn.classList.toggle('is-at-end', isLast);
+        nextPageBtn.setAttribute(
+          'aria-label',
+          isLast ? dict.step_back_top : (dict['step_' + nextSec.id] || nextSec.id)
+        );
+        nextPageArrow.innerHTML = isLast
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
+
+        const onLight = Boolean(currentSec && currentSec.classList.contains('band-light'));
+        nextPageBtn.classList.toggle('is-on-light', onLight);
+      }
+
+      function navigateToSection(targetId) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const headerOffset = targetId === 'home' ? 0 : 66;
+        const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+        const distance = targetTop - window.scrollY;
+        const direction = distance < -10 ? 'up' : 'down';
+
+        if (reduceMotion || !pageCurtain) {
+          window.scrollTo(0, targetTop);
+          triggerBandTransition(target, direction);
+          return;
+        }
+
+        if (isCurtainBusy) return;
+        isCurtainBusy = true;
+
+        const dict = translations[currentLang] || translations.id;
+        const stepLabel = dict['step_' + targetId] || targetId;
+        const parts = stepLabel.split(' · ');
+        if (curtainNum) curtainNum.textContent = parts.length > 1 ? parts[0] : '—';
+        if (curtainTitle) curtainTitle.textContent = parts.length > 1 ? parts[1] : stepLabel;
+
+        pageCurtain.classList.remove('is-leaving-down', 'is-leaving-up', 'dir-up');
+        if (direction === 'up') pageCurtain.classList.add('dir-up');
+        void pageCurtain.offsetWidth;
+        pageCurtain.classList.add('is-covering');
+
+        setTimeout(() => {
+          document.documentElement.style.scrollBehavior = 'auto';
+          window.scrollTo(0, targetTop);
+          document.documentElement.style.scrollBehavior = '';
+
+          replaySectionReveal(target);
+          triggerBandTransition(target, direction);
+
+          pageCurtain.classList.remove('is-covering');
+          pageCurtain.classList.add(direction === 'up' ? 'is-leaving-up' : 'is-leaving-down');
+
+          setTimeout(() => {
+            pageCurtain.classList.remove('is-leaving-down', 'is-leaving-up', 'dir-up');
+            isCurtainBusy = false;
+          }, 340);
+        }, 290);
+      }
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        const scrollDir = y < lastScrollY ? 'up' : 'down';
+        lastScrollY = y;
+
+        if (topbar) {
+          topbar.classList.toggle('is-scrolled', y > 24);
+        }
+        if (scrollProgress) {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+          scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+
+        const scrollPos = y + 140;
         let currentId = '';
         for (const section of trackedSections) {
           if (scrollPos >= section.offsetTop) {
@@ -3624,10 +4345,154 @@
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
         });
+
+        let newIdx = 0;
+        const midLine = y + window.innerHeight * 0.36;
+        for (let i = 0; i < allSections.length; i++) {
+          if (midLine >= allSections[i].offsetTop) {
+            newIdx = i;
+          }
+        }
+        if (newIdx !== activeSectionIdx) {
+          activeSectionIdx = newIdx;
+          if (!isCurtainBusy) {
+            triggerBandTransition(allSections[activeSectionIdx], scrollDir);
+          }
+        }
+
+        updateNextPageButton();
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion && window.innerWidth > 880) {
+          const vh = window.innerHeight || 900;
+          parallaxTargets.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+            const shift = Math.max(-14, Math.min(14, centerOffset * 24));
+            el.style.setProperty('--parallax-y', shift.toFixed(1) + 'px');
+          });
+        }
       }
 
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href.length < 2) return;
+          const targetEl = document.getElementById(href.slice(1));
+          if (targetEl) {
+            event.preventDefault();
+            navigateToSection(targetEl.id);
+          }
+        });
+      });
+
+      if (nextPageBtn) {
+        nextPageBtn.addEventListener('click', () => {
+          const isLast = activeSectionIdx >= allSections.length - 1;
+          const nextSec = isLast ? allSections[0] : allSections[activeSectionIdx + 1];
+          if (nextSec) navigateToSection(nextSec.id);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Interactive pointer spotlight & subtle 3D tilt on desktop
+      function setupPointerMotion() {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+        if (reduceMotion || !canHover) return;
+
+        document.querySelectorAll('.exp-card-dark, .poster-card-light, .cert-card-dark, .edu-card-light, .str-editorial-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+
+        document.querySelectorAll('.hero-portrait-frame, .clinical-showcase-card').forEach((frame) => {
+          frame.addEventListener('mousemove', (e) => {
+            if (frame.hasAttribute('data-reveal')) return;
+            const rect = frame.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const rx = (-py * 4.5).toFixed(2);
+            const ry = (px * 4.5).toFixed(2);
+            frame.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+          });
+          frame.addEventListener('mouseleave', () => {
+            if (!frame.hasAttribute('data-reveal')) {
+              frame.style.transform = '';
+            }
+          });
+        });
+      }
+
+      // Editorial Motion Reveal Choreography across all 10 Bands + Footer
+      function setupEditorialMotion() {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        const targets = [];
+        revealGroups.forEach((group) => {
+          const els = document.querySelectorAll(group.selector);
+          els.forEach((el, idx) => {
+            if (!el.hasAttribute('data-reveal')) {
+              el.setAttribute('data-reveal', group.type);
+              const delay = Math.min(group.base + idx * group.step, 460);
+              el.style.setProperty('--reveal-delay', delay + 'ms');
+              targets.push(el);
+            }
+          });
+        });
+
+        document.documentElement.classList.add('motion-ready');
+
+        const revealEl = (el) => {
+          if (el.classList.contains('is-revealed')) return;
+          el.classList.add('is-revealed');
+          const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0;
+          setTimeout(() => {
+            el.removeAttribute('data-reveal');
+            el.classList.remove('is-revealed');
+            el.style.removeProperty('--reveal-delay');
+          }, delayMs + 860);
+        };
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  revealEl(entry.target);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.02, rootMargin: '0px 0px -20px 0px' }
+          );
+
+          targets.forEach((el) => observer.observe(el));
+
+          requestAnimationFrame(() => {
+            const vh = window.innerHeight || 900;
+            targets.forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              if (rect.top < vh * 0.96) {
+                revealEl(el);
+                observer.unobserve(el);
+              }
+            });
+          });
+        } else {
+          targets.forEach(revealEl);
+        }
+      }
+
+      setupEditorialMotion();
+      setupPointerMotion();
 
       const printBtn = document.getElementById('printCvBtn');
       if (printBtn) {
@@ -3645,14 +4510,25 @@
       let activeGroup = 'posters';
       let activeIndex = 0;
 
-      function renderLightbox() {
+      function renderLightbox(animate) {
         const list = galleryData[currentLang][activeGroup];
         const item = list[activeIndex];
         if (!item) return;
-        lightboxImage.src = item.src;
-        lightboxImage.alt = item.title;
-        lightboxTitle.textContent = item.title;
-        lightboxCounter.textContent = (activeIndex + 1) + ' / ' + list.length;
+        const applySrc = () => {
+          lightboxImage.src = item.src;
+          lightboxImage.alt = item.title;
+          lightboxTitle.textContent = item.title;
+          lightboxCounter.textContent = (activeIndex + 1) + ' / ' + list.length;
+        };
+        if (animate && lightboxImage) {
+          lightboxImage.classList.add('is-switching');
+          setTimeout(() => {
+            applySrc();
+            lightboxImage.classList.remove('is-switching');
+          }, 120);
+        } else {
+          applySrc();
+        }
       }
 
       function openLightbox(group, index) {
@@ -3682,7 +4558,7 @@
         lightboxPrev.addEventListener('click', () => {
           const len = galleryData[currentLang][activeGroup].length;
           activeIndex = (activeIndex - 1 + len) % len;
-          renderLightbox();
+          renderLightbox(true);
         });
       }
 
@@ -3690,7 +4566,7 @@
         lightboxNext.addEventListener('click', () => {
           const len = galleryData[currentLang][activeGroup].length;
           activeIndex = (activeIndex + 1) % len;
-          renderLightbox();
+          renderLightbox(true);
         });
       }
 
